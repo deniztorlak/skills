@@ -25,7 +25,9 @@ is best added as an *export of `html-writer`* (HTML + print stylesheet → rende
 
 ```
 radianttools/
-├── .claude-plugin/plugin.json    plugin manifest
+├── .claude-plugin/
+│   ├── plugin.json               plugin manifest
+│   └── marketplace.json          marketplace catalog (lets it install from a git address)
 ├── CLAUDE.md                     architecture + conventions (read this before contributing)
 ├── README.md                     this file
 └── skills/
@@ -34,10 +36,55 @@ radianttools/
     └── markdown-writer/          SKILL.md (skeleton) + scripts/
 ```
 
+## Install
+
+This repo is a Claude Code **marketplace** (`.claude-plugin/marketplace.json`), so the
+`radianttools` plugin installs straight from its git address. The marketplace and the plugin are
+both named `radianttools`, hence the `radianttools@radianttools` reference.
+
+**User scope** — available in all your projects:
+
+```bash
+# in a Claude Code session
+/plugin marketplace add https://github.com/deniztorlak/skills.git
+/plugin install radianttools@radianttools
+
+# …or non-interactively
+claude plugin marketplace add https://github.com/deniztorlak/skills.git --scope user
+claude plugin install radianttools@radianttools --scope user
+```
+
+Or declare it in `~/.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "radianttools": {
+      "source": { "source": "git", "url": "https://github.com/deniztorlak/skills.git" }
+    }
+  },
+  "enabledPlugins": { "radianttools@radianttools": true }
+}
+```
+
+**Project scope** — shared with everyone working in a specific repo. Run from inside that repo:
+
+```bash
+claude plugin marketplace add https://github.com/deniztorlak/skills.git --scope project
+claude plugin install radianttools@radianttools --scope project
+```
+
+…or commit the same `extraKnownMarketplaces` + `enabledPlugins` block into the project's
+`.claude/settings.json`. Collaborators are prompted to install it when they trust the folder.
+
+> The `github` shorthand source — `{ "source": "github", "repo": "deniztorlak/skills" }`, or
+> `add deniztorlak/skills` on the command line — is equivalent. Use SSH
+> (`git@github.com:deniztorlak/skills.git`) if the repo is private. Update later with
+> `/plugin marketplace update radianttools`.
+
 ## Using it
 
-In Claude Code, install the plugin from this repo (via your marketplace / `claude plugin`
-workflow); the skills then trigger automatically:
+Once installed, the skills trigger automatically:
 
 - "make me a **styled HTML page** explaining X, with a diagram, for our /docs" → `html-writer`
 - "summarize Q3 as a **self-contained HTML artifact** I can share" → `html-writer`
