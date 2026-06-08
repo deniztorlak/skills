@@ -1,0 +1,115 @@
+<!doctype html>
+<!--
+  html-writer · DOC-MODE template (opens over file://, links shared docs/wwwroot/ assets)
+
+  Copy this file to your output location, then:
+    1. Fill every {{PLACEHOLDER}} and replace the example section/diagram with the
+       real content. Render the FULL source — never summarise.
+    2. FIX THE ASSET PREFIX to match this file's depth below docs/:
+         docs/<file>.html                  → "wwwroot/"
+         docs/<section>/<file>.html         → "../wwwroot/"
+         docs/<section>/html/<file>.html    → "../../wwwroot/"   (this template's default)
+       The prefix appears 2× below (the <link> and the <script>). Both must match.
+    3. Verify it resolves: from this file's folder, `ls <prefix>wwwroot/styles.css` must succeed.
+  Full style spec: docs/wwwroot/README.md (bundled with the skill).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{DOC_TITLE}}</title>
+
+<!-- DaisyUI base (BEFORE Tailwind so utility classes win on conflict) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css">
+
+<!-- Tailwind Play CDN + palette extension (do not change the palette) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FAF9F5', paper: '#FFFFFF',
+          ink:   '#141413',
+          clay:  { DEFAULT: '#D97757', dark: '#B85C3E' },
+          oat:   '#E3DACC', olive: '#788C5D', moss: '#5C7048',
+          mute:  { 100:'#F0EEE6', 200:'#E6E3DA', 300:'#D1CFC5', 500:'#87867F', 700:'#3D3D3A' }
+        },
+        fontFamily: {
+          display: ['ui-serif','Georgia','"Times New Roman"','Times','serif'],
+          sans:    ['system-ui','-apple-system','"Segoe UI"','Roboto','sans-serif'],
+          mono:    ['ui-monospace','"SF Mono"','Menlo','Monaco','Consolas','monospace']
+        },
+        maxWidth: { doc: '1120px', prose: '820px' }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="../../wwwroot/styles.css">
+</head>
+<body class="bg-ivory text-ink">
+  <div class="max-w-doc mx-auto px-8 pb-36">
+
+    <header class="pt-20 pb-12 border-b border-mute-300 mb-3">
+      <div class="eyebrow mb-5">{{EYEBROW — e.g. project · section X of N}}</div>
+
+      <h1 class="font-display font-medium text-[clamp(34px,4.6vw,54px)] leading-[1.08] tracking-tight m-0 max-w-[22ch]">
+        {{TITLE — italicise ONE thematic word →}} <em class="text-clay">{{accent word}}</em>
+      </h1>
+
+      <!-- meta line: omit if there is no date/source to cite -->
+      <p class="font-mono text-xs text-mute-500 mt-6 flex flex-wrap gap-x-5 gap-y-2">
+        <span>{{Meta label}} <strong class="text-mute-700 font-semibold">{{value}}</strong></span>
+      </p>
+
+      <!-- 4–6 key stats; omit the row if nothing numeric exists -->
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="stat-badge"><strong>{{N}}</strong> {{things}}</span>
+      </div>
+
+      <!-- one pill per section, numbered in order -->
+      <nav class="flex flex-wrap gap-2 pt-7">
+        <a href="#sectionOne" class="toc-pill">{{Section title}} <span class="toc-num">01</span></a>
+      </nav>
+    </header>
+
+    <section id="sectionOne" class="mt-[72px] scroll-mt-7">
+      <div class="flex items-baseline gap-4 mb-3">
+        <span class="sec-idx">01</span>
+        <h2 class="font-display font-medium text-3xl tracking-tight m-0">{{Section title}}</h2>
+      </div>
+
+      <div class="ml-[50px] max-w-prose prose-doc">
+        <p>{{Prose. Use <strong>, <em>, <code> inline. Lists as <ul>/<ol>.}}</p>
+      </div>
+
+      <!-- DIAGRAM: lives OUTSIDE the prose wrapper so it spans full width.
+           Delete this block if the section has no diagram. Quote any label with
+           special chars (< > & || && commas-in-{}); replace literal \n with <br/>. -->
+      <div class="diagram">
+      <div class="mermaid">
+flowchart TB
+    A["Start"] --> B["Next step"]
+      </div>
+      </div>
+
+      <div class="ml-[50px] max-w-prose prose-doc">
+        <p>{{Prose continuing after the diagram.}}</p>
+      </div>
+    </section>
+
+    <footer class="mt-28 pt-9 border-t border-mute-300 flex flex-wrap justify-between items-baseline gap-5 text-[13px] text-mute-500">
+      <span class="font-display italic text-mute-700 text-[15px]">{{Footer label}}</span>
+      <span>{{Footer meta — date / source}}</span>
+    </footer>
+
+  </div>
+
+  <!-- classic scripts so the doc opens over file:// — mermaid + svg-pan-zoom MUST precede diagrams.js.
+       Keep all three even if the page has no diagram (diagrams.js no-ops cleanly). -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  <script src="../../wwwroot/diagrams.js"></script>
+</body>
+</html>

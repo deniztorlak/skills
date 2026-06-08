@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Python (skill scripts / packaging)
+__pycache__/
+*.pyc
+
+# Node
+node_modules/

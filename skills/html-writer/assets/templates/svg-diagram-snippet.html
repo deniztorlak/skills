@@ -1,0 +1,98 @@
+<!--
+  html-writer · hand-authored SVG diagram snippets
+
+  Use a bespoke SVG (instead of Mermaid) when a diagram should be genuinely
+  attractive and explanatory — a composed picture, an annotated layout, a layered
+  stack, a labelled architecture — rather than an auto-laid-out graph.
+
+  Rules that keep an SVG on-brand:
+    • Use ONLY the palette. The helper classes below pull the exact tokens from the
+      stylesheet: .svg-node / .svg-node-accent (boxes), .svg-label (titles, sans),
+      .svg-sub (mono captions), .svg-edge / .svg-edge-accent (connectors).
+      If you must hardcode, the hexes are: ink #141413, clay #D97757, paper #FFFFFF,
+      mute-300 #D1CFC5, mute-500 #87867F, accent-fill #FCEFE9.
+    • Always set a viewBox (so it scales) and NO fixed width/height on the <svg>.
+    • Round the corners (rx≈12) — the design language is soft, not boxy.
+    • Keep it flat: no drop shadows, no gradients, no emoji-as-icons.
+
+  Two presentations:
+    A) STATIC FIGURE  — <figure class="svg-figure"> … </figure>  (recommended default;
+       no pan/zoom, sits inline at natural height, optional <figcaption>).
+    B) PAN/ZOOM       — drop the <svg> into <div class="diagram"><div class="diagram-svg">…
+       for large/dense diagrams; diagrams.js wires the same zoom/pan/fullscreen toolbar
+       it gives Mermaid (the three CDN scripts must be on the page, as in the templates).
+-->
+
+<!-- ════ A) STATIC FIGURE — horizontal flow (clay connectors) ════ -->
+<figure class="svg-figure">
+  <svg viewBox="0 0 960 150" role="img" aria-label="Request caching path">
+    <defs>
+      <marker id="arrow-clay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#D97757"></path>
+      </marker>
+    </defs>
+
+    <!-- nodes -->
+    <g>
+      <rect class="svg-node" x="8"   y="40" width="200" height="70" rx="12"></rect>
+      <text class="svg-label" x="108" y="72"  text-anchor="middle">Browser</text>
+      <text class="svg-sub"   x="108" y="92"  text-anchor="middle">client cache</text>
+
+      <rect class="svg-node" x="258" y="40" width="200" height="70" rx="12"></rect>
+      <text class="svg-label" x="358" y="72"  text-anchor="middle">CDN edge</text>
+      <text class="svg-sub"   x="358" y="92"  text-anchor="middle">Cloudflare</text>
+
+      <rect class="svg-node" x="508" y="40" width="200" height="70" rx="12"></rect>
+      <text class="svg-label" x="608" y="72"  text-anchor="middle">App cache</text>
+      <text class="svg-sub"   x="608" y="92"  text-anchor="middle">Redis · 60s TTL</text>
+
+      <rect class="svg-node-accent" x="758" y="40" width="194" height="70" rx="12"></rect>
+      <text class="svg-label" x="855" y="72"  text-anchor="middle">Database</text>
+      <text class="svg-sub"   x="855" y="92"  text-anchor="middle">source of truth</text>
+    </g>
+
+    <!-- connectors (only drawn on a miss) -->
+    <g>
+      <line class="svg-edge-accent" x1="208" y1="75" x2="252" y2="75" marker-end="url(#arrow-clay)"></line>
+      <line class="svg-edge-accent" x1="458" y1="75" x2="502" y2="75" marker-end="url(#arrow-clay)"></line>
+      <line class="svg-edge-accent" x1="708" y1="75" x2="752" y2="75" marker-end="url(#arrow-clay)"></line>
+    </g>
+    <text class="svg-sub" x="480" y="20" text-anchor="middle">each hop is tried only on a miss of the one before it →</text>
+  </svg>
+  <figcaption>Read path: the request falls through each cache layer until something answers.</figcaption>
+</figure>
+
+
+<!-- ════ A) STATIC FIGURE — layered stack (top-to-bottom) ════ -->
+<figure class="svg-figure">
+  <svg viewBox="0 0 720 296" role="img" aria-label="Runtime layers">
+    <g>
+      <rect class="svg-node"        x="10" y="10"  width="700" height="58" rx="12"></rect>
+      <text class="svg-label" x="32" y="44">Edge middleware</text>
+      <text class="svg-sub"   x="688" y="44" text-anchor="end">canonical · auth · geo · CSRF</text>
+
+      <rect class="svg-node"        x="10" y="80"  width="700" height="58" rx="12"></rect>
+      <text class="svg-label" x="32" y="114">Application (Next.js)</text>
+      <text class="svg-sub"   x="688" y="114" text-anchor="end">pages + 96 API routes</text>
+
+      <rect class="svg-node-accent" x="10" y="150" width="700" height="58" rx="12"></rect>
+      <text class="svg-label" x="32" y="184">Worker (Railway)</text>
+      <text class="svg-sub"   x="688" y="184" text-anchor="end">polling daemon · pipeline</text>
+
+      <rect class="svg-node"        x="10" y="220" width="700" height="58" rx="12"></rect>
+      <text class="svg-label" x="32" y="254">Data plane (Supabase)</text>
+      <text class="svg-sub"   x="688" y="254" text-anchor="end">Postgres · Storage · Auth</text>
+    </g>
+  </svg>
+  <figcaption>The stack, top (closest to the user) to bottom.</figcaption>
+</figure>
+
+
+<!-- ════ B) PAN/ZOOM variant — same SVG, dropped into the diagram window ════ -->
+<div class="diagram">
+  <div class="diagram-svg">
+    <svg viewBox="0 0 960 150" role="img" aria-label="Request caching path (zoomable)">
+      <!-- …same SVG content as a static figure; the toolbar/zoom/pan is added by diagrams.js… -->
+    </svg>
+  </div>
+</div>

@@ -1,0 +1,356 @@
+/*
+ * MedGuide docs · shared stylesheet
+ * Loaded alongside Tailwind CSS (Play CDN) and DaisyUI compiled CSS.
+ * Tailwind utility classes do most layout/typography work in markup.
+ * This file owns:
+ *   - the Anthropic-style palette as CSS variables (used by mermaid theme too)
+ *   - body baseline (font, antialiasing)
+ *   - design-system components that Tailwind/DaisyUI can't express cleanly
+ *     (eyebrow with ::before bar, status pills, diagram window + pan/zoom UI,
+ *      TOC pills, section index marker, "read next" rows, legend dots, prose)
+ */
+
+:root {
+  --ivory:    #FAF9F5;
+  --paper:    #FFFFFF;
+  --ink:      #141413;
+  --clay:     #D97757;
+  --clay-d:   #B85C3E;
+  --oat:      #E3DACC;
+  --olive:    #788C5D;
+  --moss:     #5C7048;
+  --mute-100: #F0EEE6;
+  --mute-200: #E6E3DA;
+  --mute-300: #D1CFC5;
+  --mute-500: #87867F;
+  --mute-700: #3D3D3A;
+
+  --font-serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+  --font-sans:  system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── eyebrow (mono caps with a clay bar prefix) ─────────────────────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: var(--clay);
+  display: inline-block;
+}
+
+/* ── section index marker (mono "01" "02" left rail) ────────────────── */
+.sec-idx {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--clay);
+  font-weight: 600;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+/* ── inline code ────────────────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--mute-100);
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  color: var(--mute-700);
+}
+
+/* ── prose region (restores typography that Tailwind preflight strips) ─ */
+.prose-doc { font-size: 15.5px; color: var(--mute-700); }
+.prose-doc p { margin: 0 0 16px; }
+.prose-doc p:last-child { margin-bottom: 0; }
+.prose-doc ul,
+.prose-doc ol { padding-left: 22px; margin: 0 0 18px; }
+.prose-doc ul { list-style: disc; }
+.prose-doc ol { list-style: decimal; }
+.prose-doc li { margin-bottom: 8px; line-height: 1.6; }
+.prose-doc li::marker { color: var(--clay); font-family: var(--font-mono); font-size: 13px; }
+.prose-doc strong { color: var(--ink); font-weight: 600; }
+.prose-doc em { color: var(--ink); }
+.prose-doc a {
+  color: var(--clay);
+  text-decoration: underline;
+  text-decoration-color: var(--oat);
+  text-underline-offset: 3px;
+}
+.prose-doc a:hover { text-decoration-color: var(--clay); }
+
+/* ── status pills (extend DaisyUI .badge) ───────────────────────────── */
+.badge.pill-ok   { background: rgba(120,140,93,0.12); border-color: rgba(120,140,93,0.35); color: var(--moss); }
+.badge.pill-warn { background: rgba(217,119,87,0.12); border-color: rgba(217,119,87,0.35); color: var(--clay-d); }
+.badge.pill-fail { background: rgba(184,92,62,0.12); border-color: rgba(184,92,62,0.40); color: var(--clay-d); }
+.badge.pill-open { background: var(--mute-100); border-color: var(--mute-300); color: var(--mute-500); }
+.badge.pill-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; padding: 2px 9px; height: auto; border-radius: 999px; }
+
+/* ── stat badges (the row under the H1) ─────────────────────────────── */
+.stat-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--mute-100);
+  border: 1px solid var(--mute-300);
+  color: var(--mute-700);
+  letter-spacing: 0.02em;
+}
+.stat-badge strong { color: var(--ink); font-weight: 600; }
+
+/* ── TOC pills ──────────────────────────────────────────────────────── */
+.toc-pill {
+  font-size: 12.5px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--mute-300);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--mute-700);
+  background: var(--paper);
+  transition: border-color 120ms, color 120ms, background 120ms;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.toc-pill:hover { border-color: var(--ink); color: var(--ink); }
+.toc-pill .toc-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute-500);
+}
+.toc-pill:hover .toc-num { color: var(--clay); }
+
+/* ── "read next" rows ───────────────────────────────────────────────── */
+.read-next-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1.5px solid var(--mute-300);
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: var(--mute-700);
+  text-decoration: none;
+  transition: border-color 150ms, transform 150ms;
+}
+a.read-next-item { color: var(--mute-700); }
+.read-next-item:hover { border-color: var(--ink); transform: translateY(-1px); }
+.read-next-item .target {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--clay);
+  white-space: nowrap;
+}
+.read-next-item .arrow { color: var(--mute-300); transition: transform 150ms, color 150ms; }
+.read-next-item:hover .arrow { color: var(--clay); transform: translateX(3px); }
+.read-next-item strong { color: var(--ink); font-weight: 600; }
+
+/* ── inline cross-doc links — keep <code>/<strong> styling, just add clay accent ── */
+.prose-doc a > code,
+.prose-doc a > strong {
+  color: var(--clay);
+}
+.prose-doc a:hover > code,
+.prose-doc a:hover > strong {
+  color: var(--clay-d);
+}
+
+/* ── legend dots ────────────────────────────────────────────────────── */
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+
+/* ── diagram window (mermaid host with pan/zoom) ────────────────────── */
+.diagram {
+  position: relative;
+  background: var(--paper);
+  border: 1.5px solid var(--mute-300);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.diagram .mermaid {
+  width: 100%;
+  height: 560px;
+  display: block;
+  cursor: grab;
+  background: radial-gradient(circle, var(--mute-200) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.diagram .mermaid.is-tall { height: 680px; }
+.diagram .mermaid:active { cursor: grabbing; }
+.diagram svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block;
+}
+
+.diagram-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper);
+  border: 1px solid var(--mute-300);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(20, 20, 19, 0.08);
+  z-index: 5;
+}
+.diag-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--mute-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 120ms, color 120ms;
+}
+.diag-btn:hover { background: var(--mute-100); color: var(--ink); }
+.diag-btn:active { background: var(--oat); }
+.diag-sep { width: 1px; background: var(--mute-200); margin: 4px 2px; }
+
+.diag-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--mute-500);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--mute-200);
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+.diag-hint.fade { opacity: 0; }
+
+.diagram:fullscreen {
+  background: var(--ivory);
+  border: none;
+  border-radius: 0;
+  padding: 24px;
+}
+.diagram:fullscreen .mermaid { height: calc(100vh - 48px); }
+.diagram:-webkit-full-screen { background: var(--ivory); padding: 24px; }
+.diagram:-webkit-full-screen .mermaid { height: calc(100vh - 48px); }
+
+/* ── decision card (numbered grid card) ─────────────────────────────── */
+.decision-card {
+  background: var(--paper);
+  border: 1.5px solid var(--mute-300);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+}
+.decision-card .n {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clay);
+}
+.decision-card .t {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -0.008em;
+  margin-bottom: 4px;
+}
+.decision-card .d { font-size: 14.5px; color: var(--mute-700); line-height: 1.55; }
+
+/* ── failure-mode card (clay left-border callout) ───────────────────── */
+.fm-card {
+  background: var(--paper);
+  border: 1.5px solid var(--mute-300);
+  border-left: 3px solid var(--clay);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.fm-card .t {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.fm-card .d { font-size: 14px; color: var(--mute-700); line-height: 1.55; }
+.fm-card strong { color: var(--ink); }
+
+/* html-writer-svg:start v1 — hand-authored SVG diagrams (added by html-writer) */
+/* ── static SVG illustration: a framed figure, no pan/zoom ───────────── */
+.svg-figure {
+  margin: 18px 0;
+  background: var(--paper);
+  border: 1.5px solid var(--mute-300);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.svg-figure svg { width: 100%; height: auto; display: block; }
+.svg-figure figcaption {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--mute-500);
+  text-align: center;
+}
+/* helpers for palette-consistent SVG content (use as class= on svg children) */
+.svg-node       { fill: var(--paper); stroke: var(--mute-300); stroke-width: 1.5; }
+.svg-node-accent{ fill: #FCEFE9;      stroke: var(--clay);     stroke-width: 1.5; }
+.svg-label      { fill: var(--ink);   font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.svg-sub        { fill: var(--mute-500); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; }
+.svg-edge       { stroke: var(--mute-500); stroke-width: 1.6; fill: none; }
+.svg-edge-accent{ stroke: var(--clay);     stroke-width: 1.8; fill: none; }
+/* ── hand-authored SVG inside the pan/zoom .diagram window (large/dense) ─ */
+.diagram .diagram-svg {
+  width: 100%;
+  height: 520px;
+  display: block;
+  cursor: grab;
+  background: radial-gradient(circle, var(--mute-200) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.diagram .diagram-svg.is-tall { height: 680px; }
+.diagram .diagram-svg:active { cursor: grabbing; }
+/* html-writer-svg:end v1 */

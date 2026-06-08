@@ -1,0 +1,51 @@
+{
+  "skill_name": "html-writer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "upload-pipeline-doc",
+      "prompt": "I need an HTML documentation page that explains how our file-upload pipeline works: a user uploads a document, it gets virus-scanned, stored in S3, then a worker extracts the text and runs analysis, and the results are written to Postgres. Include a flowchart of that pipeline. Make it look polished — this is going in our /docs folder.",
+      "expected_output": "A single styled HTML page under docs/ that links the shared docs/wwwroot assets with a depth-correct prefix that resolves, renders the full pipeline narrative, and contains a Mermaid flowchart in .diagram>.mermaid markup with the three classic scripts.",
+      "files": [],
+      "expectations": [
+        "A docs/wwwroot/ folder exists in the output with styles.css and diagrams.js",
+        "The generated HTML page links wwwroot/styles.css with a prefix matching its depth, and that path resolves to a real file",
+        "The page contains a Mermaid flowchart inside .diagram > .mermaid markup",
+        "The page loads mermaid, svg-pan-zoom, and diagrams.js scripts at the bottom of body",
+        "The page uses the fixed palette via the Tailwind config (clay #D97757 and ivory #FAF9F5 present), not arbitrary invented colors",
+        "All pipeline stages (upload, virus scan, S3 storage, worker text extraction, analysis, Postgres write) are represented in the content",
+        "Any Mermaid label containing special characters is wrapped in double quotes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "q3-summary-artifact",
+      "prompt": "Can you make me a single self-contained HTML artifact I can preview that summarizes our Q3 numbers — revenue $1.2M (up 18% QoQ), 4,300 new signups, churn down to 2.1%, and 3 enterprise deals closed. A few stat callouts and a short narrative. Something I can just open and share.",
+      "expected_output": "One self-contained HTML file (design-system CSS inlined, libraries via CDN, no local docs/wwwroot references) presenting the Q3 stats as callouts plus a short narrative, using the fixed palette.",
+      "files": [],
+      "expectations": [
+        "The output is a single HTML file that is self-contained — it has NO href or src pointing to a local docs/wwwroot path",
+        "The design-system CSS is inlined in a <style> block (palette variables present)",
+        "Any external resources are loaded from a CDN (https URLs), not local files",
+        "All five Q3 figures appear: $1.2M revenue, 18% QoQ, 4,300 signups, 2.1% churn, 3 enterprise deals",
+        "Stat figures are presented as stat callouts/badges, not buried in a paragraph",
+        "The fixed palette is used (clay #D97757 / ivory #FAF9F5), no invented color scheme"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "billing-docs-set",
+      "prompt": "Create a small set of HTML docs for our billing module — one overview page, one page on the Stripe webhook events we handle, and one on seat limits and enforcement. They should all match visually and link to each other.",
+      "expected_output": "A lower-case kebab-case context folder under docs/ containing three visually consistent HTML pages (overview, webhooks, seat limits) that cross-link via filename-only .html hrefs and all reference the single shared docs/wwwroot asset folder with a depth-correct prefix.",
+      "files": [],
+      "expectations": [
+        "A lower-case kebab-case context folder was created under docs/ (e.g. docs/billing/ or docs/billing-module/)",
+        "Three HTML pages were produced covering overview, Stripe webhook events, and seat limits/enforcement",
+        "The pages cross-link to each other using filename-only .html hrefs (no .md links)",
+        "All three pages link the shared wwwroot assets with the correct depth-derived prefix that resolves",
+        "Each page has a masthead with TOC pills that match its own sections",
+        "Shared assets exist at exactly one location (docs/wwwroot), not duplicated inside the context folder"
+      ]
+    }
+  ]
+}

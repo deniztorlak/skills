@@ -1,0 +1,14 @@
+{
+  "name": "radianttools",
+  "owner": {
+    "name": "Deniz Torlak",
+    "email": "denizt@lidyateknoloji.com"
+  },
+  "plugins": [
+    {
+      "name": "radianttools",
+      "source": "./",
+      "description": "Documentation skills — turn any subject into a polished document in a chosen output format. One skill per format: html-writer (ready), markdown-writer (skeleton). Shared doc-planning lives in skills/_shared."
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<!--
+  html-writer · ARTIFACT-MODE template (fully self-contained — no local file refs)
+
+  Use this ONLY when the user asks for an HTML "artifact" (a standalone page to preview
+  in the Claude artifact viewer / open anywhere without the docs/wwwroot folder).
+
+  It is identical in look to doc-mode, but the design-system CSS and the diagram JS are
+  INLINED below (mirrors docs/wwwroot/styles.css + diagrams.js), and everything else loads
+  from CDN. You may add more libraries (Tailwind plugins, charting libs, etc.) as needed.
+
+  Fill every {{PLACEHOLDER}}. Keep the palette. The inlined <style>/<script> are verbatim
+  copies of the shared assets — if those ever change, re-sync these blocks.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{DOC_TITLE}}</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FAF9F5', paper: '#FFFFFF',
+          ink:   '#141413',
+          clay:  { DEFAULT: '#D97757', dark: '#B85C3E' },
+          oat:   '#E3DACC', olive: '#788C5D', moss: '#5C7048',
+          mute:  { 100:'#F0EEE6', 200:'#E6E3DA', 300:'#D1CFC5', 500:'#87867F', 700:'#3D3D3A' }
+        },
+        fontFamily: {
+          display: ['ui-serif','Georgia','"Times New Roman"','Times','serif'],
+          sans:    ['system-ui','-apple-system','"Segoe UI"','Roboto','sans-serif'],
+          mono:    ['ui-monospace','"SF Mono"','Menlo','Monaco','Consolas','monospace']
+        },
+        maxWidth: { doc: '1120px', prose: '820px' }
+      }
+    }
+  }
+</script>
+
+<!-- ── inlined design system (verbatim copy of docs/wwwroot/styles.css) ── -->
+<style>
+:root {
+  --ivory:#FAF9F5; --paper:#FFFFFF; --ink:#141413; --clay:#D97757; --clay-d:#B85C3E;
+  --oat:#E3DACC; --olive:#788C5D; --moss:#5C7048;
+  --mute-100:#F0EEE6; --mute-200:#E6E3DA; --mute-300:#D1CFC5; --mute-500:#87867F; --mute-700:#3D3D3A;
+  --font-serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+  --font-sans:  system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:  ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--ivory); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-500); display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 24px; height: 1.5px; background: var(--clay); display: inline-block; }
+.sec-idx { font-family: var(--font-mono); font-size: 13px; color: var(--clay); font-weight: 600; width: 34px; flex-shrink: 0; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--mute-100); padding: 1.5px 6px; border-radius: 5px; color: var(--mute-700); }
+.prose-doc { font-size: 15.5px; color: var(--mute-700); }
+.prose-doc p { margin: 0 0 16px; }
+.prose-doc p:last-child { margin-bottom: 0; }
+.prose-doc ul, .prose-doc ol { padding-left: 22px; margin: 0 0 18px; }
+.prose-doc ul { list-style: disc; }
+.prose-doc ol { list-style: decimal; }
+.prose-doc li { margin-bottom: 8px; line-height: 1.6; }
+.prose-doc li::marker { color: var(--clay); font-family: var(--font-mono); font-size: 13px; }
+.prose-doc strong { color: var(--ink); font-weight: 600; }
+.prose-doc em { color: var(--ink); }
+.prose-doc a { color: var(--clay); text-decoration: underline; text-decoration-color: var(--oat); text-underline-offset: 3px; }
+.prose-doc a:hover { text-decoration-color: var(--clay); }
+.badge.pill-ok   { background: rgba(120,140,93,0.12); border-color: rgba(120,140,93,0.35); color: var(--moss); }
+.badge.pill-warn { background: rgba(217,119,87,0.12); border-color: rgba(217,119,87,0.35); color: var(--clay-d); }
+.badge.pill-fail { background: rgba(184,92,62,0.12); border-color: rgba(184,92,62,0.40); color: var(--clay-d); }
+.badge.pill-open { background: var(--mute-100); border-color: var(--mute-300); color: var(--mute-500); }
+.badge.pill-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; padding: 2px 9px; height: auto; border-radius: 999px; }
+.stat-badge { font-family: var(--font-mono); font-size: 11.5px; padding: 4px 10px; border-radius: 6px; background: var(--mute-100); border: 1px solid var(--mute-300); color: var(--mute-700); letter-spacing: 0.02em; }
+.stat-badge strong { color: var(--ink); font-weight: 600; }
+.toc-pill { font-size: 12.5px; padding: 7px 14px; border: 1.5px solid var(--mute-300); border-radius: 999px; text-decoration: none; color: var(--mute-700); background: var(--paper); transition: border-color 120ms, color 120ms, background 120ms; display: inline-flex; align-items: center; gap: 7px; }
+.toc-pill:hover { border-color: var(--ink); color: var(--ink); }
+.toc-pill .toc-num { font-family: var(--font-mono); font-size: 10px; color: var(--mute-500); }
+.toc-pill:hover .toc-num { color: var(--clay); }
+.read-next-item { display: flex; align-items: center; gap: 18px; padding: 14px 18px; background: var(--paper); border: 1.5px solid var(--mute-300); border-radius: 10px; font-size: 14.5px; color: var(--mute-700); text-decoration: none; transition: border-color 150ms, transform 150ms; }
+a.read-next-item { color: var(--mute-700); }
+.read-next-item:hover { border-color: var(--ink); transform: translateY(-1px); }
+.read-next-item .target { font-family: var(--font-mono); font-size: 12px; color: var(--clay); white-space: nowrap; }
+.read-next-item .arrow { color: var(--mute-300); transition: transform 150ms, color 150ms; }
+.read-next-item:hover .arrow { color: var(--clay); transform: translateX(3px); }
+.read-next-item strong { color: var(--ink); font-weight: 600; }
+.prose-doc a > code, .prose-doc a > strong { color: var(--clay); }
+.prose-doc a:hover > code, .prose-doc a:hover > strong { color: var(--clay-d); }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; border: 1.5px solid currentColor; background: transparent; }
+.diagram { position: relative; background: var(--paper); border: 1.5px solid var(--mute-300); border-radius: 14px; overflow: hidden; }
+.diagram .mermaid { width: 100%; height: 560px; display: block; cursor: grab; background: radial-gradient(circle, var(--mute-200) 1px, transparent 1px) 0 0 / 22px 22px; }
+.diagram .mermaid.is-tall { height: 680px; }
+.diagram .mermaid:active { cursor: grabbing; }
+.diagram svg { width: 100% !important; height: 100% !important; max-width: none !important; display: block; }
+.diagram-toolbar { position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; background: var(--paper); border: 1px solid var(--mute-300); border-radius: 8px; box-shadow: 0 2px 10px rgba(20,20,19,0.08); z-index: 5; }
+.diag-btn { appearance: none; border: none; background: transparent; width: 30px; height: 28px; border-radius: 5px; cursor: pointer; font-family: var(--font-mono); font-size: 13px; line-height: 1; color: var(--mute-700); display: inline-flex; align-items: center; justify-content: center; transition: background 120ms, color 120ms; }
+.diag-btn:hover { background: var(--mute-100); color: var(--ink); }
+.diag-btn:active { background: var(--oat); }
+.diag-sep { width: 1px; background: var(--mute-200); margin: 4px 2px; }
+.diag-hint { position: absolute; bottom: 12px; left: 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--mute-500); background: rgba(255,255,255,0.85); backdrop-filter: blur(4px); padding: 4px 9px; border-radius: 5px; border: 1px solid var(--mute-200); pointer-events: none; transition: opacity 300ms; }
+.diag-hint.fade { opacity: 0; }
+.diagram:fullscreen { background: var(--ivory); border: none; border-radius: 0; padding: 24px; }
+.diagram:fullscreen .mermaid { height: calc(100vh - 48px); }
+.decision-card { background: var(--paper); border: 1.5px solid var(--mute-300); border-radius: 12px; padding: 18px 22px; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+.decision-card .n { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--clay); }
+.decision-card .t { font-family: var(--font-serif); font-weight: 500; font-size: 17px; color: var(--ink); letter-spacing: -0.008em; margin-bottom: 4px; }
+.decision-card .d { font-size: 14.5px; color: var(--mute-700); line-height: 1.55; }
+.fm-card { background: var(--paper); border: 1.5px solid var(--mute-300); border-left: 3px solid var(--clay); border-radius: 10px; padding: 16px 20px; }
+.fm-card .t { font-family: var(--font-serif); font-weight: 500; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+.fm-card .d { font-size: 14px; color: var(--mute-700); line-height: 1.55; }
+.fm-card strong { color: var(--ink); }
+/* hand-authored SVG diagrams */
+.svg-figure { margin: 18px 0; background: var(--paper); border: 1.5px solid var(--mute-300); border-radius: 14px; padding: 22px 24px; }
+.svg-figure svg { width: 100%; height: auto; display: block; }
+.svg-figure figcaption { margin-top: 14px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.02em; color: var(--mute-500); text-align: center; }
+.svg-node { fill: var(--paper); stroke: var(--mute-300); stroke-width: 1.5; }
+.svg-node-accent { fill: #FCEFE9; stroke: var(--clay); stroke-width: 1.5; }
+.svg-label { fill: var(--ink); font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.svg-sub { fill: var(--mute-500); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; }
+.svg-edge { stroke: var(--mute-500); stroke-width: 1.6; fill: none; }
+.svg-edge-accent { stroke: var(--clay); stroke-width: 1.8; fill: none; }
+.diagram .diagram-svg { width: 100%; height: 520px; display: block; cursor: grab; background: radial-gradient(circle, var(--mute-200) 1px, transparent 1px) 0 0 / 22px 22px; }
+.diagram .diagram-svg.is-tall { height: 680px; }
+.diagram .diagram-svg:active { cursor: grabbing; }
+</style>
+</head>
+<body class="bg-ivory text-ink">
+  <div class="max-w-doc mx-auto px-8 pb-36">
+
+    <header class="pt-20 pb-12 border-b border-mute-300 mb-3">
+      <div class="eyebrow mb-5">{{EYEBROW}}</div>
+      <h1 class="font-display font-medium text-[clamp(34px,4.6vw,54px)] leading-[1.08] tracking-tight m-0 max-w-[22ch]">
+        {{TITLE}} <em class="text-clay">{{accent word}}</em>
+      </h1>
+      <nav class="flex flex-wrap gap-2 pt-7">
+        <a href="#sectionOne" class="toc-pill">{{Section title}} <span class="toc-num">01</span></a>
+      </nav>
+    </header>
+
+    <section id="sectionOne" class="mt-[72px] scroll-mt-7">
+      <div class="flex items-baseline gap-4 mb-3">
+        <span class="sec-idx">01</span>
+        <h2 class="font-display font-medium text-3xl tracking-tight m-0">{{Section title}}</h2>
+      </div>
+      <div class="ml-[50px] max-w-prose prose-doc">
+        <p>{{Prose.}}</p>
+      </div>
+
+      <!-- diagram: outside the prose wrapper; delete if unused -->
+      <div class="diagram">
+      <div class="mermaid">
+flowchart TB
+    A["Start"] --> B["Next step"]
+      </div>
+      </div>
+    </section>
+
+    <footer class="mt-28 pt-9 border-t border-mute-300 flex flex-wrap justify-between items-baseline gap-5 text-[13px] text-mute-500">
+      <span class="font-display italic text-mute-700 text-[15px]">{{Footer label}}</span>
+      <span>{{Footer meta}}</span>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+
+  <!-- ── inlined diagram wiring (verbatim copy of docs/wwwroot/diagrams.js) ── -->
+  <script>
+  (function () {
+    "use strict";
+    var MERMAID_THEME = {
+      background:"#FFFFFF", primaryColor:"#FAF9F5", primaryTextColor:"#141413", primaryBorderColor:"#3D3D3A",
+      lineColor:"#87867F", secondaryColor:"#F0EEE6", tertiaryColor:"#FFFFFF", clusterBkg:"#F0EEE6", clusterBorder:"#D1CFC5",
+      fontFamily:'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', fontSize:"13px",
+      edgeLabelBackground:"#FAF9F5", actorBkg:"#FFFFFF", actorBorder:"#3D3D3A", actorTextColor:"#141413",
+      actorLineColor:"#87867F", signalColor:"#3D3D3A", signalTextColor:"#141413", labelBoxBkgColor:"#FFFFFF",
+      labelBoxBorderColor:"#D1CFC5", labelTextColor:"#141413", noteBorderColor:"#D97757", noteBkgColor:"#FAF9F5", noteTextColor:"#3D3D3A"
+    };
+    var TOOLBAR_HTML =
+      '<div class="diagram-toolbar" role="toolbar" aria-label="Diagram controls">' +
+        '<button class="diag-btn btn-out"   title="Zoom out">−</button>' +
+        '<button class="diag-btn btn-in"    title="Zoom in">+</button>' +
+        '<span class="diag-sep"></span>' +
+        '<button class="diag-btn btn-reset" title="Reset view">⟳</button>' +
+        '<button class="diag-btn btn-full"  title="Fullscreen">⛶</button>' +
+      '</div>' +
+      '<div class="diag-hint">scroll to zoom · drag to pan</div>';
+    function showError(message) {
+      if (window.console && console.error) console.error("[diagrams.js]", message);
+      var diagrams = document.querySelectorAll(".diagram");
+      for (var i = 0; i < diagrams.length; i++) {
+        diagrams[i].insertAdjacentHTML("afterbegin",
+          '<div style="padding:12px 16px;background:#FDECE6;border-bottom:1px solid #D1CFC5;color:#B85C3E;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:0.02em;">⚠ diagram setup failed — ' + message + "</div>");
+      }
+    }
+    function setupDiagram(container, svgPanZoom) {
+      var svg = container.querySelector("svg");
+      if (!svg) return;
+      svg.removeAttribute("style"); svg.removeAttribute("width"); svg.removeAttribute("height");
+      svg.style.width = "100%"; svg.style.height = "100%"; svg.style.maxWidth = "none";
+      container.insertAdjacentHTML("beforeend", TOOLBAR_HTML);
+      var pz = svgPanZoom(svg, { zoomEnabled:true, controlIconsEnabled:false, panEnabled:true, dblClickZoomEnabled:true,
+        mouseWheelZoomEnabled:true, preventMouseEventsDefault:true, fit:true, contain:false, center:true,
+        minZoom:0.3, maxZoom:8, zoomScaleSensitivity:0.35 });
+      container.querySelector(".btn-in").addEventListener("click", function(){ pz.zoomIn(); });
+      container.querySelector(".btn-out").addEventListener("click", function(){ pz.zoomOut(); });
+      container.querySelector(".btn-reset").addEventListener("click", function(){ pz.resetZoom(); pz.resetPan(); pz.fit(); pz.center(); });
+      container.querySelector(".btn-full").addEventListener("click", function(){
+        var fs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fs) { (container.requestFullscreen || container.webkitRequestFullscreen).call(container); }
+        else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      });
+      function refit(){ pz.resize(); pz.fit(); pz.center(); }
+      window.addEventListener("resize", refit);
+      document.addEventListener("fullscreenchange", refit);
+      var hint = container.querySelector(".diag-hint");
+      function fade(){ if (hint) hint.classList.add("fade"); }
+      container.addEventListener("wheel", fade, { once:true, passive:true });
+      container.addEventListener("mousedown", fade, { once:true });
+      setTimeout(fade, 6000);
+    }
+    function run() {
+      if (typeof window.mermaid === "undefined") return showError("mermaid global not found");
+      if (typeof window.svgPanZoom !== "function") return showError("svg-pan-zoom global not found");
+      window.mermaid.initialize({ startOnLoad:false, securityLevel:"loose", theme:"base", themeVariables:MERMAID_THEME,
+        flowchart:{ curve:"basis", padding:16, htmlLabels:true, useMaxWidth:false },
+        sequence:{ actorMargin:50, boxMargin:10, messageMargin:35, useMaxWidth:false } });
+      var runPromise;
+      try { runPromise = window.mermaid.run({ querySelector: ".mermaid" }); }
+      catch (err) { return showError(err && err.message ? err.message : String(err)); }
+      Promise.resolve(runPromise).then(function(){
+        var diagrams = document.querySelectorAll(".diagram");
+        for (var i = 0; i < diagrams.length; i++) setupDiagram(diagrams[i], window.svgPanZoom);
+      }).catch(function(err){ showError(err && err.message ? err.message : String(err)); });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+  })();
+  </script>
+</body>
+</html>
